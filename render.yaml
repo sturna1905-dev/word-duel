@@ -1,0 +1,17 @@
+# Render.com blueprint — deploy with one click after pushing this repo to GitHub.
+# https://render.com  ->  New +  ->  Blueprint  ->  pick your repo.
+services:
+  - type: web
+    name: word-duel-online
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # After the first deploy, Render shows your public URL. Set CLIENT_ORIGIN
+      # to that exact URL to lock down CORS (e.g. https://word-duel-online.onrender.com).
+      # Leave unset for the very first deploy, then add it and redeploy.
+      - key: CLIENT_ORIGIN
+        sync: false

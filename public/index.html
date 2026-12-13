@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Duel — Online</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Turn-change cat banner -->
+  <div class="turn-banner" id="turnBanner">
+    <div class="tb-inner">
+      <span class="tb-cat" id="tbCat">🐱</span>
+      <span class="tb-text" id="tbText">Team A's turn!</span>
+      <span class="tb-cat tb-cat2" id="tbCat2">🐱</span>
+    </div>
+  </div>
+
+  <div class="top">
+    <div class="brand">
+      <div class="logo">WD</div>
+      <div>
+        <h1>Word Duel <span class="online-badge">ONLINE</span></h1>
+        <div class="sub">Real-time 2-player. Share a room code to play across the internet.</div>
+      </div>
+    </div>
+    <div class="turnbar" id="turnbar" style="display:none;">
+      <span class="turn-dot" id="turnDot"></span>
+      <span class="turn-text" id="turnText">—</span>
+      <span class="roundchip" id="roundChip">Round 1 / 10</span>
+      <span class="timer" id="timer"><span class="timer-ring"></span><b id="timerNum">10</b>s</span>
+      <span class="modeflag" id="modeFlag">Choose action</span>
+      <button class="btn" id="endTurnBtn" style="padding:6px 12px;">End turn ▶</button>
+    </div>
+    <div class="controls">
+      <div class="modeswitch" id="modeSwitch">
+        <button class="ms-btn active" id="msHot" data-mode="hotseat">🎮 Hotseat</button>
+        <button class="ms-btn" id="msOnline" data-mode="online">🌐 Online</button>
+      </div>
+      <button class="btn ghost" id="helpBtn">How to play</button>
+      <button class="btn ghost" id="leaveBtn" style="display:none;">Leave room</button>
+    </div>
+  </div>
+
+  <!-- LOBBY -->
+  <!-- Hotseat start card (shown in Hotseat mode) -->
+  <div class="lobby" id="lobbyHot">
+    <div class="lobby-card" style="grid-column:1/-1;max-width:520px;margin:0 auto;">
+      <h2>🎮 Hotseat — one screen</h2>
+      <p>Two players share this device and take turns. No room code needed.</p>
+      <div class="row">
+        <label>Team A name <input id="hName0" maxlength="18" value="Team A"></label>
+        <label>Team B name <input id="hName1" maxlength="18" value="Team B"></label>
+      </div>
+      <div class="row">
+        <label>Rounds <input id="hRounds" type="number" min="1" max="50" value="10"></label>
+        <label>Seconds / turn <input id="hSeconds" type="number" min="5" max="120" value="10"></label>
+      </div>
+      <button class="btn big" id="hotStartBtn">Start hotseat game</button>
+    </div>
+  </div>
+
+  <!-- Online create/join (shown in Online mode) -->
+  <div class="lobby" id="lobby" style="display:none;">
+    <div class="lobby-card">
+      <h2>Create a game</h2>
+      <p>Start a new room and share the code with a friend.</p>
+      <div class="row">
+        <label>Team A name <input id="cName0" maxlength="18" value="Team A"></label>
+        <label>Team B name <input id="cName1" maxlength="18" value="Team B"></label>
+      </div>
+      <div class="row">
+        <label>Rounds <input id="cRounds" type="number" min="1" max="50" value="10"></label>
+        <label>Seconds / turn <input id="cSeconds" type="number" min="5" max="120" value="10"></label>
+      </div>
+      <button class="btn big" id="createBtn">Create room</button>
+    </div>
+
+    <div class="lobby-card">
+      <h2>Join a game</h2>
+      <p>Enter a 4-character room code from your opponent.</p>
+      <div class="row">
+        <label>Room code <input id="joinCode" maxlength="4" placeholder="WXYZ" style="text-transform:uppercase;letter-spacing:4px;font-weight:800;"></label>
+      </div>
+      <div class="row">
+        <label>Join as
+          <select id="joinSeat">
+            <option value="0">Team A</option>
+            <option value="1" selected>Team B</option>
+            <option value="watch">Spectator</option>
+          </select>
+        </label>
+      </div>
+      <button class="btn big alt" id="joinBtn">Join room</button>
+    </div>
+  </div>
+
+  <!-- GAME -->
+  <div id="gameArea" style="display:none;">
+    <div class="roombar">
+      <span>Room <b id="roomCode">----</b></span>
+      <button class="btn ghost" id="copyBtn">Copy invite link</button>
+      <span class="seatpick">
+        You are
+        <select id="seatSel">
+          <option value="0">Team A</option>
+          <option value="1">Team B</option>
+          <option value="watch">Spectator</option>
+        </select>
+      </span>
+      <span class="seatinfo" id="seatInfo"></span>
+      <button class="btn ghost" id="newGameBtn">New game</button>
+    </div>
+
+    <div class="boards" id="boards"></div>
+
+    <div class="legend">
+      <span>Words lock in any direction (↔ ↕ ⤡ ⤢) • Score = 1 + word length • Best score after all rounds wins.</span>
+    </div>
+
+    <div class="log">
+      <div class="log-title">Game log</div>
+      <div id="log"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
